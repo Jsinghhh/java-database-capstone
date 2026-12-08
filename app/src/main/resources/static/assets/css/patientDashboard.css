@@ -1,0 +1,68 @@
+/* ============================================================
+   patientDashboard.css - booking actions, ripple, bottom modal
+   ============================================================ */
+
+/* ---------- Doctor card action area ---------- */
+.card-actions { background-color: #015c5d; text-align: center; padding: 14px 20px; transition: background-color .25s ease; }
+.card-actions:hover { background-color: #003e3e; }
+.card-actions button { background: #fff; color: #015c5d; font-weight: 600; }
+.card-actions button:hover { background: #e4f1f1; }
+
+/* ---------- Ripple overlay (booking feedback) ---------- */
+.ripple-overlay {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: rgba(1, 92, 93, .35);
+  transform: scale(0);
+  transition: transform .6s ease-out, opacity .6s ease-out;
+  pointer-events: none;
+  z-index: 900;
+}
+.ripple-overlay.active { transform: scale(60); opacity: 0; }
+
+/* ---------- Bottom pop-up booking modal ---------- */
+.modalApp {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%, 100%);
+  width: min(460px, 100vw);
+  background-color: #fff;
+  padding: 26px 22px 32px;
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -8px 26px rgba(0, 0, 0, .2);
+  transition: transform .4s ease-in-out;
+  z-index: 1100;
+}
+.modalApp.active { transform: translate(-50%, 0); }
+.modalApp h2 { text-align: center; color: #015c5d; margin-bottom: 18px; }
+
+/* ---------- Form fields inside the booking modal ---------- */
+.modalApp input, .modalApp select {
+  display: block;
+  width: 90%;
+  margin: 0 auto 14px;
+  padding: 11px 14px;
+  border: 1px solid #d9e2e2;
+  border-radius: 8px;
+  font-size: .95rem;
+}
+.modalApp input:focus, .modalApp select:focus { outline: none; border-color: #017d7e; }
+
+/* ---------- Confirm booking button ---------- */
+.confirm-booking {
+  display: block;
+  width: 90%;
+  margin: 6px auto 0;
+  padding: 12px;
+  background-color: #015c5d;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: filter .2s ease;
+}
+.confirm-booking:hover { filter: brightness(1.2); }

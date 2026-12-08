@@ -1,0 +1,38 @@
+/* ============================================================
+   index.css - landing page (role selection)
+   ============================================================ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { height: 100%; font-family: 'Roboto', Arial, sans-serif; }
+
+.wrapper { display: flex; flex-direction: column; min-height: 100vh; }
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 60px 20px;
+  text-align: center;
+  background-color: #f1f7f7;
+  background-image: url("../images/defineRole/index.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.main-content h2 { font-size: 2.2rem; font-weight: 700; color: #003e3e; font-family: 'Roboto', Arial, sans-serif; }
+
+.role-buttons { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+
+.dashboard-btn { background-color: #015c5d; color: #fff; padding: 14px 40px; border: none; border-radius: 10px; font-size: 1.05rem; cursor: pointer; transition: background-color .3s ease, transform .2s ease; }
+.dashboard-btn:hover { background-color: #017d7e; transform: translateY(-3px); }
+
+@media (max-width: 600px) {
+  .main-content h2 { font-size: 1.6rem; }
+  .role-buttons { flex-direction: column; width: 100%; }
+  .dashboard-btn { width: 100%; }
+}

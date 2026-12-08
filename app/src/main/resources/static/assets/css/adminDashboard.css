@@ -1,0 +1,50 @@
+/* ============================================================
+   adminDashboard.css - admin dashboard + doctor card grid
+   ============================================================ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { height: 100%; font-family: Arial, sans-serif; }
+
+.wrapper { display: flex; flex-direction: column; min-height: 100vh; }
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 36px 20px;
+  gap: 24px;
+  background-color: #f1f7f7;
+  background-image: url("../images/defineRole/index.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.searchBar { width: min(520px, 92vw); padding: 12px 16px; border: 1px solid #d9e2e2; border-radius: 8px; font-size: 1rem; }
+.searchBar:focus { outline: none; border-color: #017d7e; box-shadow: 0 0 0 3px rgba(1, 125, 126, .15); }
+
+.filter-wrapper { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+.filter-select { padding: 10px 14px; border: 1px solid #d9e2e2; border-radius: 8px; background: #fff; font-size: .95rem; cursor: pointer; }
+.filter-select:focus { outline: none; border-color: #017d7e; }
+
+#content { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; width: 100%; max-width: 1100px; }
+
+/* ---------- Doctor card ---------- */
+.doctor-card { display: flex; flex-direction: column; justify-content: space-between; width: 320px; background: #fff; border-radius: 12px; box-shadow: 0 6px 18px rgba(0, 0, 0, .12); overflow: hidden; transition: transform .2s ease, box-shadow .2s ease; }
+.doctor-card:hover { transform: translateY(-4px); box-shadow: 0 10px 26px rgba(0, 0, 0, .18); }
+.doctor-info { padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+.doctor-info h3 { color: #015c5d; font-size: 1.15rem; }
+.doctor-info p { color: #556; font-size: .9rem; }
+.card-actions { display: flex; gap: 10px; padding: 14px 20px; border-top: 1px solid #eef2f2; }
+.card-actions button { flex: 1; padding: 10px; border-radius: 8px; background: #015c5d; color: #fff; font-size: .92rem; cursor: pointer; transition: background-color .25s ease; }
+.card-actions button:hover { background: #017d7e; }
+
+.noPatientRecord { font-style: italic; color: #888; }
+
+@media (max-width: 720px) {
+  .doctor-card { width: 100%; }
+  .filter-wrapper { flex-direction: column; width: 100%; }
+  .filter-select { width: 100%; }
+}

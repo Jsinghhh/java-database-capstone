@@ -1,0 +1,67 @@
+/* ============================================================
+   style.css - shared styles (header, footer, modal, buttons)
+   ============================================================ */
+:root {
+  --primary: #015c5d;
+  --primary-dark: #003e3e;
+  --accent: #017d7e;
+  --surface: #ffffff;
+  --text: #1f2d2d;
+  --muted: #6b7c7c;
+  --border: #d9e2e2;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { height: 100%; font-family: 'Roboto', Arial, sans-serif; color: var(--text); }
+
+.container { min-height: 100vh; display: flex; flex-direction: column; }
+.wrapper { display: flex; flex-direction: column; min-height: 100vh; }
+
+/* ---------- Header ---------- */
+.header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 28px; background: var(--surface); border-bottom: 3px solid var(--primary); }
+.logo-section { display: flex; align-items: center; gap: 12px; }
+.logo-img { height: 42px; width: auto; }
+.logo-title { font-size: 1.15rem; font-weight: 700; color: var(--primary); letter-spacing: .3px; }
+.header nav { display: flex; align-items: center; gap: 16px; }
+.header a { color: var(--primary); text-decoration: none; font-weight: 600; }
+.header a:hover { color: var(--accent); text-decoration: underline; }
+
+/* ---------- Buttons ---------- */
+button { font-family: inherit; cursor: pointer; border: none; }
+.adminBtn, .doctorBtn, .patientBtn { background: transparent; color: var(--primary); font-weight: 600; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--primary); }
+.adminBtn:hover, .doctorBtn:hover, .patientBtn:hover { background: var(--primary); color: #fff; }
+.dashboard-btn { background: var(--primary); color: #fff; padding: 12px 34px; font-size: 1rem; border-radius: 8px; min-width: 160px; transition: background-color .3s ease, transform .2s ease; }
+.dashboard-btn:hover { background: var(--accent); transform: translateY(-2px); }
+.submit-btn, .confirm-booking { background: var(--primary); color: #fff; padding: 10px 24px; border-radius: 8px; }
+.submit-btn:hover, .confirm-booking:hover { filter: brightness(1.2); }
+
+/* ---------- Inputs ---------- */
+.input-field, .select-dropdown, input[type="text"], input[type="email"], input[type="password"], input[type="date"], select { padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: .95rem; font-family: inherit; outline: none; }
+.input-field:focus, .select-dropdown:focus, input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(1, 125, 126, .15); }
+.checkbox-group { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+
+/* ---------- Modal ---------- */
+.modal { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, .5); z-index: 1000; }
+.modal.active { display: flex; align-items: center; justify-content: center; }
+.modal-content { position: relative; background: #fff; width: min(420px, 92vw); padding: 28px; border-radius: 12px; box-shadow: 0 18px 40px rgba(0, 0, 0, .25); }
+.modal-content h2 { margin-bottom: 18px; color: var(--primary); text-align: center; }
+.modal-content input, .modal-content select { width: 100%; margin-bottom: 14px; }
+.close { position: absolute; top: 10px; right: 16px; font-size: 1.6rem; line-height: 1; color: var(--muted); cursor: pointer; }
+.close:hover { color: #c0392b; }
+
+/* ---------- Footer ---------- */
+.footer { background: var(--surface); border-top: 1px solid var(--border); padding: 28px; display: flex; flex-wrap: wrap; gap: 28px; justify-content: space-between; }
+.footer-logo { max-width: 260px; }
+.footer-logo img { height: 40px; }
+.footer-logo p { color: var(--muted); font-size: .85rem; margin-top: 10px; }
+.footer-links { display: flex; gap: 48px; flex-wrap: wrap; }
+.footer-column h4 { color: var(--primary); margin-bottom: 10px; font-size: .95rem; text-transform: uppercase; letter-spacing: .5px; }
+.footer-column a { display: block; color: var(--muted); text-decoration: none; font-size: .88rem; margin-bottom: 6px; }
+.footer-column a:hover { color: var(--accent); }
+
+@media (max-width: 640px) {
+  .header { flex-direction: column; align-items: flex-start; }
+  .footer { flex-direction: column; }
+  .footer-links { gap: 24px; }
+}

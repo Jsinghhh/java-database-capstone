@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Dashboard</title>
+
+  <link rel="icon" type="image/png" href="../assets/images/logo/logo.png" />
+
+  <link rel="stylesheet" href="../assets/css/adminDashboard.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/patientDashboard.css" />
+
+  <script src="../js/render.js" defer></script>
+  <script src="../js/util.js" defer></script>
+  <script src="../js/components/header.js" defer></script>
+  <script src="../js/components/footer.js" defer></script>
+  <script type="module" src="../js/components/modals.js"></script>
+</head>
+<body onload="renderContent()">
+  <div class="container">
+    <div class="wrapper">
+
+      <div id="header"></div>
+
+      <main class="main-content">
+        <input type="text" id="searchBar" class="searchBar" placeholder="Search Bar for custom output" />
+
+        <div class="filter-wrapper">
+          <select class="filter-select" id="filterTime">
+            <option value="">Filter by availability</option>
+            <option value="AM">AM</option>
+            <option value="PM">PM</option>
+          </select>
+
+          <select class="filter-select" id="filterSpecialty">
+            <option value="">Filter by specialty</option>
+            <option value="cardiologist">Cardiologist</option>
+            <option value="dermatologist">Dermatologist</option>
+            <option value="neurologist">Neurologist</option>
+            <option value="orthopedic">Orthopedic</option>
+            <option value="pediatrician">Pediatrician</option>
+            <option value="general">General Physician</option>
+          </select>
+        </div>
+
+        <div id="content"></div>
+      </main>
+
+      <div id="footer"></div>
+
+    </div>
+  </div>
+
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="closeModal">&times;</span>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/patientDashboard.js" defer></script>
+</body>
+</html>
