@@ -77,10 +77,10 @@ async function loadAppointments() {
     appointments.forEach((appointment) => {
       const source = appointment.patient || appointment;
       const patient = {
-        id: source.id,
-        name: source.name,
-        phone: source.phone,
-        email: source.email,
+        id: source.patientId ?? source.id,
+        name: source.patientName ?? source.name,
+        phone: source.patientPhone ?? source.phone,
+        email: source.patientEmail ?? source.email,
       };
       body.appendChild(createPatientRow(patient));
     });
